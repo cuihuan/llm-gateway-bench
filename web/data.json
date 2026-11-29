@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-29T07:29:10.238Z",
+  "generatedAt": "2026-11-29T20:32:03.142Z",
   "demo": false,
   "windowDays": 30,
   "regions": [
     "gh-us"
   ],
-  "runCount": 598,
+  "runCount": 599,
   "gateways": [
     {
       "id": "synthorai",
@@ -46,16 +46,16 @@
       "region": "gh-us",
       "byRegion": {
         "gh-us": {
-          "uptimePct": 96.54,
-          "uptime7dPct": 94.23,
-          "probes": 780,
-          "ttftP50": 786,
-          "connMs": 224
+          "uptimePct": 96.46,
+          "uptime7dPct": 94.05,
+          "probes": 792,
+          "ttftP50": 842,
+          "connMs": 217
         }
       },
-      "probes": 780,
-      "uptimePct": 96.54,
-      "uptime7dPct": 94.23,
+      "probes": 792,
+      "uptimePct": 96.46,
+      "uptime7dPct": 94.05,
       "daysArr": [
         {
           "date": "2026-10-31",
@@ -182,13 +182,13 @@
         "429": 0,
         "5xx": 0,
         "timeout": 0,
-        "other": 27
+        "other": 28
       },
       "authExcluded": 0,
       "speed": {
-        "ttftP50": 786,
+        "ttftP50": 842,
         "ttftP95": null,
-        "tps": 293,
+        "tps": 442,
         "trend": [
           {
             "date": "2026-10-31",
@@ -308,14 +308,14 @@
           },
           {
             "date": "2026-11-29",
-            "ttftP50": 786
+            "ttftP50": 842
           }
         ]
       },
       "toolCalls": {
         "ok": 4,
         "total": 4,
-        "nonStreamMs": 916
+        "nonStreamMs": 904
       },
       "streamBurst": {
         "suspect": 0,
@@ -324,8 +324,8 @@
       "usageByModel": [
         {
           "model": "gemini-2.5-flash",
-          "charsPerToken": 0.05,
-          "promptTokens": 27
+          "charsPerToken": 0.09,
+          "promptTokens": 27.5
         },
         {
           "model": "claude-haiku-4-5-20251001",
@@ -340,7 +340,7 @@
         {
           "model": "gpt-5.4-nano",
           "charsPerToken": 3.77,
-          "promptTokens": 33
+          "promptTokens": 34
         }
       ],
       "integrity": {
@@ -358,7 +358,7 @@
         }
       },
       "cache": {
-        "supported": 3,
+        "supported": 2,
         "reported": 4,
         "total": 4
       },
@@ -438,8 +438,8 @@
         {
           "hour": 20,
           "ttftP50": 845,
-          "okRate": 96.7,
-          "n": 60
+          "okRate": 95.8,
+          "n": 72
         },
         {
           "hour": 21,
@@ -469,10 +469,10 @@
         "worstOkRateHour": 0,
         "worstOkRate": 83.3
       },
-      "connMs": 224,
+      "connMs": 217,
       "connOk": true,
       "modelCount": 109,
-      "lastRun": "2026-11-29T07:28:38.274Z"
+      "lastRun": "2026-11-29T20:31:31.019Z"
     },
     {
       "id": "openrouter",
@@ -2328,7 +2328,7 @@
     }
   ],
   "prices": {
-    "fetchedAt": "2026-11-29T07:29:10.131Z",
+    "fetchedAt": "2026-11-29T20:32:02.967Z",
     "unit": "USD per 1M tokens [input, output]",
     "sources": {
       "official": "litellm",
