@@ -44,7 +44,9 @@ The real surprise was inside LiteLLM. Its `/v1/messages` transport **changed acr
 
 Because this project also measures the _overhead_ each gateway adds (independently, same neutral runner), I could plot the two together — and it's the one chart nobody else can make, because nobody else measures both:
 
-![Gateways by measured overhead (x-axis, lower is better) versus protocol fidelity (y-axis, higher is better): Bifrost is fast and faithful, LiteLLM is faithful but about 10x slower, Portkey OSS is fast-ish but drops streaming](fidelity-scatter.svg)
+![Gateways by measured overhead (x-axis, lower is better) versus protocol fidelity (y-axis, higher is better), redrawn from each CI run](fidelity-scatter.svg)
+
+The chart is redrawn from every CI run, so it can show newer numbers than the bullets below, which are the 2026-07 run (latest figures: [`data/overhead.json`](https://github.com/cuihuan/llm-gateway-bench/blob/main/data/overhead.json), and absolute values move by up to about 2× between CI runners, so compare gateways within one run):
 
 - **Bifrost** lands in the sweet spot: ~0.62 ms added latency _and_ 3/3.
 - **LiteLLM** is just as faithful (3/3) but ~10× heavier (~5.83 ms/request).
