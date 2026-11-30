@@ -4,7 +4,7 @@
     {
       "name": "litellm",
       "version": "1.111.1",
-      "measuredAt": "2026-11-30T03:02:36.103Z",
+      "measuredAt": "2026-11-30T05:17:52.788Z",
       "env": {
         "runner": "github-actions",
         "node": "v22.23.5",
@@ -33,7 +33,7 @@
         "tool_status": 200,
         "tool_snippet": "{\"id\":\"chatcmpl-tool\",\"created\":0,\"model\":\"mock-model\",\"object\":\"chat.completion\",\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"location\\\":\\\"S",
         "stream_status": 200,
-        "stream_snippet": "data: {\"id\":\"chatcmpl-stream\",\"created\":1796007756,\"model\":\"mock-model\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}]} data: {\"id\":\"chatcmpl-stream\",\"created\":1796007756,\"model\":\"m"
+        "stream_snippet": "data: {\"id\":\"chatcmpl-stream\",\"created\":1796015872,\"model\":\"mock-model\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}]} data: {\"id\":\"chatcmpl-stream\",\"created\":1796015872,\"model\":\"m"
       }
     },
     {
@@ -65,7 +65,7 @@
         "note": "no usage in stream — billing cannot be reconciled"
       },
       "last_attempt": {
-        "measuredAt": "2026-11-30T03:02:36.459Z",
+        "measuredAt": "2026-11-30T05:17:53.061Z",
         "version": "1.15.2",
         "inconclusive_reason": "the streaming request returned an error: no clean measurement",
         "debug": {
@@ -78,11 +78,11 @@
     },
     {
       "name": "bifrost",
-      "version": "docker-sha256:65854fd1941b",
-      "measuredAt": "2026-10-03T09:26:42.851Z",
+      "version": "docker-sha256:5d36913face0",
+      "measuredAt": "2026-11-30T05:17:57.261Z",
       "env": {
         "runner": "github-actions",
-        "node": "v22.23.3",
+        "node": "v22.23.5",
         "platform": "linux"
       },
       "verdict": {
@@ -104,22 +104,17 @@
         "pass": true,
         "note": "usage relayed (total_tokens=14)"
       },
-      "last_attempt": {
-        "measuredAt": "2026-11-30T03:02:40.646Z",
-        "version": "docker-sha256:5d36913face0",
-        "inconclusive_reason": "both requests returned an error (HTTP status or error envelope): no clean measurement, setup/auth/compat rather than a fidelity verdict",
-        "debug": {
-          "tool_status": 401,
-          "tool_snippet": "{\"type\":\"virtual_key_required\",\"is_bifrost_error\":false,\"status_code\":401,\"error\":{\"message\":\"virtual key is required. Provide a virtual key via the x-bf-vk header.\"},\"extra_fields\":{\"routing_info\":{},\"provider\":\"openai\"",
-          "stream_status": 401,
-          "stream_snippet": "{\"type\":\"virtual_key_required\",\"is_bifrost_error\":false,\"status_code\":401,\"error\":{\"message\":\"virtual key is required. Provide a virtual key via the x-bf-vk header.\"},\"extra_fields\":{\"routing_info\":{},\"provider\":\"openai\""
-        }
+      "debug": {
+        "tool_status": 200,
+        "tool_snippet": "{\"id\":\"chatcmpl-tool\",\"choices\":[{\"index\":0,\"finish_reason\":\"tool_calls\",\"logprobs\":null,\"message\":{\"role\":\"assistant\",\"content\":null,\"refusal\":null,\"tool_calls\":[{\"index\":0,\"type\":\"function\",\"id\":\"call_abc123\",\"function",
+        "stream_status": 200,
+        "stream_snippet": "data: {\"id\":\"chatcmpl-stream\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"role\":\"assistant\"}}],\"created\":0,\"model\":\"mock-model\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":nu"
       }
     },
     {
       "name": "gomodel",
       "version": "docker-sha256:f5c32817927d",
-      "measuredAt": "2026-11-30T03:02:40.878Z",
+      "measuredAt": "2026-11-30T05:17:57.402Z",
       "env": {
         "runner": "github-actions",
         "node": "v22.23.5",
@@ -154,7 +149,7 @@
     {
       "name": "kaeso",
       "version": "0.7.4",
-      "measuredAt": "2026-11-30T03:02:41.065Z",
+      "measuredAt": "2026-11-30T05:17:57.543Z",
       "env": {
         "runner": "github-actions",
         "node": "v22.23.5",
