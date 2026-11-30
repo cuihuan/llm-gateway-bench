@@ -96,8 +96,12 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p /tmp/bifrost-data
+          # transports v2.7 turns inference auth on for new deployments (401 "virtual key is
+          # required"); earlier runs had it off, so it is switched off here to keep the series
+          # comparable. LiteLLM, by contrast, refuses to start without its master key.
           cat > /tmp/bifrost-data/config.json <<'CFG'
           {
+            "client": {"enforce_auth_on_inference": false},
             "providers": {
               "openai": {
                 "keys": [{"name": "mock", "value": "sk-mock", "models": ["mock-model"], "weight": 1.0}],
