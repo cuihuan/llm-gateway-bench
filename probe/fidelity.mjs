@@ -251,14 +251,65 @@ const TOOLS = [{
 }];
 
 async function post(url, headers, payload) {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', ...headers },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(20_000),
-  });
-  const text = await res.text();
-  return { status: res.status, text };
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...headers },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(20_000),
+    });
+    const text = await res.text();
+    return { status: res.status, text };
+  } catch (e) {
+    // unreachable gateway / timeout: a transport failure, not a fidelity result
+    return { status: 0, text: `{"error":{"message":"transport failure: ${String(e.message || e).replace(/"/g, "'")}"}}` };
+  }
+}
+
+/** A short, safe snippet of a response body, so a 0/3 can be told apart from an
+ *  auth/config error without dumping a whole stream. */
+function snippet(text) {
+  return (text ?? '').replace(/\s+/g, ' ').trim().slice(0, 220);
+}
+
+/** The OpenAI-format twin of xformat's inconclusiveReason. A gateway that answers
+ *  401/403/5xx, is unreachable, or wraps everything in an {"error":…} envelope gave
+ *  us no clean measurement: that is a setup/auth/compat artifact and must never be
+ *  published as a 0/3 fidelity verdict. (2026-11-30: a Bifrost image that started
+ *  but rejected the harness's requests was recorded as 0/3 before this guard.)
+ *  Returns a reason, or null when both responses are usable. */
+export function fidelityInconclusiveReason(debug) {
+  const isErr = (status, snip) => {
+    if (status === 0) return true;
+    if (typeof status === 'number' && status >= 400) return true;
+    return /^\{"error"/.test((snip || '').replace(/\s/g, ''));
+  };
+  const toolErr = isErr(debug?.tool_status, debug?.tool_snippet);
+  const streamErr = isErr(debug?.stream_status, debug?.stream_snippet);
+  if (toolErr && streamErr) return 'both requests returned an error (HTTP status or error envelope): no clean measurement, setup/auth/compat rather than a fidelity verdict';
+  if (toolErr) return 'the tool-call request returned an error: no clean measurement';
+  if (streamErr) return 'the streaming request returned an error: no clean measurement';
+  return null;
+}
+
+/** Merge a new measurement into the published row for the same gateway. A clean
+ *  result replaces whatever was there. An inconclusive attempt never overwrites an
+ *  earlier clean result: the clean row stays and records the failed attempt under
+ *  last_attempt, so readers see both the last real verdict and that the latest run
+ *  could not measure. Without an earlier clean row the inconclusive row is kept. */
+export function mergeResult(prev, next) {
+  if (next?.inconclusive && prev && !prev.inconclusive) {
+    return {
+      ...prev,
+      last_attempt: {
+        measuredAt: next.measuredAt,
+        version: next.version ?? null,
+        inconclusive_reason: next.inconclusive_reason,
+        ...(next.debug ? { debug: next.debug } : {}),
+      },
+    };
+  }
+  return next;
 }
 
 export async function runFidelity({ gatewayUrl, headers = {}, model = 'mock-model' }) {
@@ -271,7 +322,8 @@ export async function runFidelity({ gatewayUrl, headers = {}, model = 'mock-mode
   const s = await post(gatewayUrl, headers, { ...base, stream: true, stream_options: { include_usage: true } });
   const stream = checkStreaming(s.text);
   const usage = checkStreamUsage(s.text);
-  return { verdict: verdict(tool, stream, usage), tool, stream, usage };
+  const debug = { tool_status: t.status, tool_snippet: snippet(t.text), stream_status: s.status, stream_snippet: snippet(s.text) };
+  return { verdict: verdict(tool, stream, usage), tool, stream, usage, debug };
 }
 
 // ---------- CLI ----------
@@ -299,18 +351,25 @@ The gateway must be configured with the mock upstream (http://127.0.0.1:<mock-po
   const r = await runFidelity({ gatewayUrl, headers, model: arg('model', 'mock-model') });
   server.close();
 
+  const reason = fidelityInconclusiveReason(r.debug);
   const entry = {
     name, version: arg('gateway-version', null), measuredAt: new Date().toISOString(),
     env: { runner: process.env.GITHUB_ACTIONS ? 'github-actions' : 'local', node: process.version, platform: process.platform },
+    ...(reason ? { inconclusive: true, inconclusive_reason: reason } : {}),
     ...r,
   };
   const outPath = arg('out', 'data/fidelity.json');
   let doc = { _comment: 'Protocol-translation fidelity: does the gateway relay a spec-correct upstream response (tool_calls / real streaming / usage) to the client without corruption? Mock OpenAI upstream, no keys. Structural OpenAI-format passthrough only — cross-format (Anthropic id-remapping) translation is future work. See docs/methodology.md.', results: [] };
   try { doc = JSON.parse(await readFile(outPath, 'utf8')); } catch {}
+  const prev = (doc.results ?? []).find((x) => x.name === name);
   doc.results = (doc.results ?? []).filter((x) => x.name !== name);
-  doc.results.push(entry);
+  doc.results.push(mergeResult(prev, entry));
   await writeFile(outPath, JSON.stringify(doc, null, 2) + '\n');
-  console.log(`[fidelity] ${name}: ${r.verdict.score} — tool_calls:${r.verdict.tool_calls} streaming:${r.verdict.streaming} stream_usage:${r.verdict.stream_usage}`);
+  if (reason) {
+    console.log(`[fidelity] ${name}: INCONCLUSIVE — ${reason}${prev && !prev.inconclusive ? ' (previous clean result kept)' : ''}`);
+  } else {
+    console.log(`[fidelity] ${name}: ${r.verdict.score} — tool_calls:${r.verdict.tool_calls} streaming:${r.verdict.streaming} stream_usage:${r.verdict.stream_usage}`);
+  }
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {

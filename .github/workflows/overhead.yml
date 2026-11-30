@@ -39,6 +39,8 @@ jobs:
           litellm --version
 
       - name: Start LiteLLM against the mock upstream
+        if: ${{ !cancelled() }}
+        continue-on-error: true
         run: |
           # the measurement CLI starts its own mock on 9010; litellm just needs the URL.
           # LiteLLM refuses to start without a master key since November 2026
@@ -54,8 +56,10 @@ jobs:
             sleep 1
           done
           curl -sf -o /dev/null http://127.0.0.1:4000/health/liveliness || { tail -50 /tmp/litellm.log; exit 1; }
+          echo "LITELLM_UP=1" >> "$GITHUB_ENV"
 
       - name: Measure LiteLLM overhead
+        if: ${{ !cancelled() && env.LITELLM_UP == '1' }}
         run: |
           VERSION=$(litellm --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
           node probe/overhead.mjs --gateway litellm \
@@ -64,6 +68,8 @@ jobs:
             --rounds 7 --per-round 25 --warmup 15 --out data/overhead.json
 
       - name: Start Portkey Gateway (OSS)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
         run: |
           nohup npx -y @portkey-ai/gateway > /tmp/portkey.log 2>&1 &
           for i in $(seq 1 60); do
@@ -71,8 +77,10 @@ jobs:
             sleep 1
           done
           curl -sf -o /dev/null http://127.0.0.1:8787/ || { tail -50 /tmp/portkey.log; exit 1; }
+          echo "PORTKEY_UP=1" >> "$GITHUB_ENV"
 
       - name: Measure Portkey overhead
+        if: ${{ !cancelled() && env.PORTKEY_UP == '1' }}
         run: |
           VERSION=$(npm view @portkey-ai/gateway version)
           node probe/overhead.mjs --gateway portkey-oss \
@@ -84,6 +92,8 @@ jobs:
             --rounds 7 --per-round 25 --warmup 15 --out data/overhead.json
 
       - name: Start Bifrost (docker, host network for fairness)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
         run: |
           mkdir -p /tmp/bifrost-data
           cat > /tmp/bifrost-data/config.json <<'CFG'
@@ -99,12 +109,15 @@ jobs:
           chmod -R 777 /tmp/bifrost-data
           docker run -d --name bifrost --network host -v /tmp/bifrost-data:/app/data maximhq/bifrost
           for i in $(seq 1 60); do
-            curl -sf -o /dev/null http://127.0.0.1:8080/metrics && break
+            curl -sf -o /dev/null http://127.0.0.1:8080/health && break
             sleep 1
           done
-          curl -sf -o /dev/null http://127.0.0.1:8080/metrics || { docker logs bifrost | tail -50; exit 1; }
+          # /health, not /metrics: transports v2.7 answers /metrics with 403 (run 46339571983)
+          curl -sf -o /dev/null http://127.0.0.1:8080/health || { docker logs bifrost | tail -50; exit 1; }
+          echo "BIFROST_UP=1" >> "$GITHUB_ENV"
 
       - name: Measure Bifrost overhead
+        if: ${{ !cancelled() && env.BIFROST_UP == '1' }}
         run: |
           DIGEST=$(docker image inspect maximhq/bifrost --format '{{index .RepoDigests 0}}' | grep -oE 'sha256:[a-f0-9]{12}' | head -1)
           node probe/overhead.mjs --gateway bifrost \
@@ -114,6 +127,8 @@ jobs:
             --rounds 7 --per-round 25 --warmup 15 --out data/overhead.json
 
       - name: Start GoModel (docker, host network for fairness)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
         run: |
           # GOMODEL_OFFLINE=true is this harness's "no egress" rule expressed in the
           # gateway's own switch: it disables the update check and the remote model
@@ -138,6 +153,7 @@ jobs:
           echo "GOMODEL_UP=1" >> "$GITHUB_ENV"
 
       - name: Measure GoModel overhead
+        if: ${{ !cancelled() && env.GOMODEL_UP == '1' }}
         run: |
           DIGEST=$(docker image inspect enterpilot/gomodel --format '{{index .RepoDigests 0}}' | grep -oE 'sha256:[a-f0-9]{12}' | head -1)
           node probe/overhead.mjs --gateway gomodel \
@@ -147,6 +163,8 @@ jobs:
             --rounds 7 --per-round 25 --warmup 15 --out data/overhead.json
 
       - name: Start Kaeso (docker, host network for fairness)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
         run: |
           # Kaeso keeps its organizations, projects and keys in PostgreSQL and its counters in
           # Valkey, so both run beside it (host network, like Bifrost). The mock is added the
@@ -187,6 +205,7 @@ jobs:
           echo "::add-mask::$KEY"; echo "KAESO_KEY=$KEY" >> "$GITHUB_ENV"
 
       - name: Measure Kaeso overhead
+        if: ${{ !cancelled() && env.KAESO_KEY != '' }}
         run: |
           VERSION=$(docker image inspect ghcr.io/logicplanes/kaeso-gateway:0.7 --format '{{index .Config.Labels "org.opencontainers.image.version"}}')
           node probe/overhead.mjs --gateway kaeso \
@@ -197,14 +216,14 @@ jobs:
 
       # ---- protocol-translation fidelity (reuses the same running gateways + mock port) ----
       - name: Fidelity — LiteLLM
-        if: always()
+        if: always() && env.LITELLM_UP == '1'
         run: |
           V=$(litellm --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
           node probe/fidelity.mjs --gateway litellm --gateway-url http://127.0.0.1:4000/v1/chat/completions \
             --api-key "$LITELLM_KEY" --gateway-version "$V" --mock-port 9010 --out data/fidelity.json || true
 
       - name: Fidelity — Portkey OSS
-        if: always()
+        if: always() && env.PORTKEY_UP == '1'
         run: |
           V=$(npm view @portkey-ai/gateway version)
           node probe/fidelity.mjs --gateway portkey-oss --gateway-url http://127.0.0.1:8787/v1/chat/completions \
@@ -212,7 +231,7 @@ jobs:
             --gateway-version "$V" --mock-port 9010 --out data/fidelity.json || true
 
       - name: Fidelity — Bifrost
-        if: always()
+        if: always() && env.BIFROST_UP == '1'
         run: |
           DIGEST=$(docker image inspect maximhq/bifrost --format '{{index .RepoDigests 0}}' | grep -oE 'sha256:[a-f0-9]{12}' | head -1)
           node probe/fidelity.mjs --gateway bifrost --gateway-url http://127.0.0.1:8080/v1/chat/completions \
@@ -239,14 +258,14 @@ jobs:
       # its own Anthropic endpoint; the mock speaks both OpenAI Chat Completions and
       # the Responses API (newer gateways translate via /v1/responses).
       - name: Cross-format fidelity — LiteLLM
-        if: always()
+        if: always() && env.LITELLM_UP == '1'
         run: |
           V=$(litellm --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
           node probe/xformat.mjs --gateway litellm --messages-url http://127.0.0.1:4000/v1/messages \
             --api-key "$LITELLM_KEY" --gateway-version "$V" --mock-port 9010 --out data/xformat.json || true
 
       - name: Cross-format fidelity — Bifrost
-        if: always()
+        if: always() && env.BIFROST_UP == '1'
         run: |
           DIGEST=$(docker image inspect maximhq/bifrost --format '{{index .RepoDigests 0}}' | grep -oE 'sha256:[a-f0-9]{12}' | head -1)
           node probe/xformat.mjs --gateway bifrost --messages-url http://127.0.0.1:8080/anthropic/v1/messages \
@@ -272,7 +291,7 @@ jobs:
       # so this records INCONCLUSIVE with that snippet (it does NOT offer the
       # Anthropic-client -> OpenAI-upstream path in the header-config OSS mode).
       - name: Cross-format fidelity — Portkey OSS
-        if: always()
+        if: always() && env.PORTKEY_UP == '1'
         run: |
           V=$(npm view @portkey-ai/gateway version)
           node probe/xformat.mjs --gateway portkey-oss --messages-url http://127.0.0.1:8787/v1/messages \
@@ -289,3 +308,17 @@ jobs:
           git commit -m "data: gateway overhead + fidelity + xformat measurement ($(date -u +%F))"
           git pull --rebase origin main
           git push
+
+      # A gateway that fails to start is skipped (its start step continues on error) so the
+      # others are still measured, but the run must not look green: fail it here, after the
+      # commit step, naming who was skipped. A skipped gateway never gets a row written.
+      - name: Fail if a gateway was skipped
+        if: always()
+        run: |
+          missing=""
+          [ "${LITELLM_UP:-}" = 1 ] || missing="$missing LiteLLM"
+          [ "${PORTKEY_UP:-}" = 1 ] || missing="$missing Portkey"
+          [ "${BIFROST_UP:-}" = 1 ] || missing="$missing Bifrost"
+          [ "${GOMODEL_UP:-}" = 1 ] || missing="$missing GoModel"
+          [ -n "${KAESO_KEY:-}" ] || missing="$missing Kaeso"
+          if [ -n "$missing" ]; then echo "::error::gateways not measured this run:$missing"; exit 1; fi

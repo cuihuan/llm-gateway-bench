@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   checkToolCall, parseSSE, checkStreaming, checkStreamUsage, verdict,
   streamChunks, STREAM_FULL, STREAM_DELTAS, TOOL_CALL_RESPONSE, startMockUpstream, runFidelity,
-  responsesObject, responsesStreamEvents,
+  responsesObject, responsesStreamEvents, fidelityInconclusiveReason, mergeResult,
 } from './fidelity.mjs';
 
 test('checkToolCall: intact tool call passes', () => {
@@ -117,4 +117,43 @@ test('mock /v1/responses: serves function_call (non-stream) and SSE deltas (stre
   } finally {
     server.close();
   }
+});
+
+// --- inconclusive guard + keep-last-clean merge (2026-11-30) ---
+
+test('fidelityInconclusiveReason: HTTP errors, transport failures and error envelopes are not verdicts', () => {
+  assert.equal(fidelityInconclusiveReason({ tool_status: 200, tool_snippet: '{"id":"x"}', stream_status: 200, stream_snippet: 'data: {"id":"x"}' }), null);
+  assert.match(fidelityInconclusiveReason({ tool_status: 403, tool_snippet: 'forbidden', stream_status: 403, stream_snippet: 'forbidden' }), /both requests/);
+  assert.match(fidelityInconclusiveReason({ tool_status: 0, tool_snippet: '{"error":{"message":"transport failure"}}', stream_status: 200, stream_snippet: 'data: {}' }), /tool-call request/);
+  assert.match(fidelityInconclusiveReason({ tool_status: 200, tool_snippet: '{"id":"x"}', stream_status: 200, stream_snippet: '{ "error": {"message": "boom"} }' }), /streaming request/);
+  // no debug record means no evidence of an error, not an inconclusive run
+  assert.equal(fidelityInconclusiveReason(undefined), null);
+});
+
+test('mergeResult: an inconclusive attempt keeps the earlier clean row and records the attempt', () => {
+  const clean = { name: 'g', measuredAt: '2026-10-03T00:00:00Z', verdict: { score: '3/3' } };
+  const bad = { name: 'g', measuredAt: '2026-11-30T00:00:00Z', version: 'v2', inconclusive: true, inconclusive_reason: 'both requests returned an error', debug: { tool_status: 403 } };
+  const merged = mergeResult(clean, bad);
+  assert.equal(merged.verdict.score, '3/3');
+  assert.equal(merged.measuredAt, '2026-10-03T00:00:00Z');
+  assert.equal(merged.last_attempt.measuredAt, '2026-11-30T00:00:00Z');
+  assert.equal(merged.last_attempt.version, 'v2');
+  assert.equal(merged.last_attempt.debug.tool_status, 403);
+  assert.ok(!merged.inconclusive);
+});
+
+test('mergeResult: clean results replace, and an inconclusive row stands when nothing clean exists', () => {
+  const old = { name: 'g', measuredAt: 'a', verdict: { score: '1/3' }, last_attempt: { measuredAt: 'z' } };
+  const fresh = { name: 'g', measuredAt: 'b', verdict: { score: '3/3' } };
+  assert.deepEqual(mergeResult(old, fresh), fresh);
+  const bad = { name: 'g', measuredAt: 'c', inconclusive: true, inconclusive_reason: 'r' };
+  assert.deepEqual(mergeResult(undefined, bad), bad);
+  assert.deepEqual(mergeResult({ name: 'g', inconclusive: true }, bad), bad);
+});
+
+test('runFidelity against a closed port records a transport failure, which the guard calls inconclusive', async () => {
+  const r = await runFidelity({ gatewayUrl: 'http://127.0.0.1:9/v1/chat/completions' });
+  assert.equal(r.debug.tool_status, 0);
+  assert.equal(r.verdict.score, '0/3');
+  assert.match(fidelityInconclusiveReason(r.debug), /both requests/);
 });

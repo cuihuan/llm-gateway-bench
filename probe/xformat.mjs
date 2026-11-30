@@ -40,7 +40,7 @@
 //                     billing on the Anthropic path cannot be reconciled.
 
 import { writeFile, readFile } from 'node:fs/promises';
-import { startMockUpstream, parseSSE, STREAM_FULL } from './fidelity.mjs';
+import { startMockUpstream, parseSSE, STREAM_FULL, mergeResult } from './fidelity.mjs';
 
 // ---------- pure cross-format checks (unit-tested) ----------
 
@@ -237,8 +237,10 @@ Drives the gateway's ANTHROPIC endpoint; the gateway must have the mock upstream
     results: [],
   };
   try { doc = JSON.parse(await readFile(outPath, 'utf8')); } catch {}
+  const prev = (doc.results ?? []).find((x) => x.name === name);
   doc.results = (doc.results ?? []).filter((x) => x.name !== name);
-  doc.results.push(entry);
+  // an inconclusive attempt keeps the last clean (or unsupported) row; see mergeResult
+  doc.results.push(mergeResult(prev, entry));
   await writeFile(outPath, JSON.stringify(doc, null, 2) + '\n');
   if (unsupported) {
     console.log(`[xformat] ${name}: UNSUPPORTED — ${unsupported}`);
