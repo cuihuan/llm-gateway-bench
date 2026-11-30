@@ -130,5 +130,17 @@
     "pricingUrl": "https://www.closeai-asia.com",
     "tags": ["gateway", "openai-compatible"],
     "notes": "Long-running CN-facing gateway, enterprise invoicing."
+  },
+  {
+    "id": "therouter",
+    "name": "TheRouter.ai",
+    "website": "https://therouter.ai",
+    "baseUrl": "https://api.therouter.ai",
+    "protocol": "openai",
+    "authEnv": "THEROUTER_API_KEY",
+    "probeModels": ["openai/gpt-4o-mini"],
+    "pricingUrl": "https://therouter.ai/pricing/",
+    "tags": ["gateway", "openai-compatible"],
+    "notes": "Hosted multi-provider gateway; operator-submitted. Runtime measurements require an authorized key."
   }
 ]
