@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T20:32:03.142Z",
+  "generatedAt": "2026-11-30T06:14:23.070Z",
   "demo": false,
   "windowDays": 30,
   "regions": [
@@ -24,43 +24,39 @@
       "priceIdx": 0.77,
       "trust": {
         "id": "synthorai",
-        "annotatedAt": "2026-06-13",
+        "annotatedAt": "2026-11-30",
         "channel": {
           "claim": "official direct connection (self-declared)",
           "verify": "pending"
         },
         "promptRetention": {
           "status": "warn",
-          "text": "The site claims zero retention (zero-retention, audited gateway / No data kept), but no formal privacy policy / ToS document is available and it has not been independently verified; the maintainer has a conflict of interest with Synthorai (see disclosure below)",
-          "evidence": "https://synthorai.io"
+          "text": "The privacy policy (last updated 2026-07-10) states zero prompt retention by default; content is kept for up to 30 days only when a customer turns on request-level debug logging, and non-content operational metadata is always recorded. Not independently verified, and held at warn rather than good because the maintainer of this repository develops Synthorai (see disclosure below): an unaffiliated review should set this tier",
+          "evidence": "https://synthorai.io/privacy"
         },
         "training": {
           "status": "warn",
-          "text": "Inferred from the \"zero-retention\" self-declaration to not be used for training (the site does not separately state training usage); likewise self-declared, with no formal policy document and not independently verified",
-          "evidence": "https://synthorai.io"
+          "text": "The privacy policy (last updated 2026-07-10) states that customer content is not used to train or improve any machine-learning models. Not independently verified; held at warn for the same conflict of interest",
+          "evidence": "https://synthorai.io/privacy"
         },
-        "entity": "not publicly disclosed",
+        "entity": "Synthorai Technology Inc. (named in its privacy policy and terms)",
         "invoice": "TBD",
         "disclosure": "The maintainer of this repository is a developer of Synthorai (conflict of interest, disclosed)"
       },
       "region": "gh-us",
       "byRegion": {
         "gh-us": {
-          "uptimePct": 96.46,
-          "uptime7dPct": 94.05,
-          "probes": 792,
+          "uptimePct": 96.3,
+          "uptime7dPct": 95.14,
+          "probes": 756,
           "ttftP50": 842,
           "connMs": 217
         }
       },
-      "probes": 792,
-      "uptimePct": 96.46,
-      "uptime7dPct": 94.05,
+      "probes": 756,
+      "uptimePct": 96.3,
+      "uptime7dPct": 95.14,
       "daysArr": [
-        {
-          "date": "2026-10-31",
-          "status": "g"
-        },
         {
           "date": "2026-11-01",
           "status": "w"
@@ -176,6 +172,10 @@
         {
           "date": "2026-11-29",
           "status": "w"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "n"
         }
       ],
       "errors": {
@@ -190,10 +190,6 @@
         "ttftP95": null,
         "tps": 442,
         "trend": [
-          {
-            "date": "2026-10-31",
-            "ttftP50": 940
-          },
           {
             "date": "2026-11-01",
             "ttftP50": 1068
@@ -371,9 +367,9 @@
         },
         {
           "hour": 5,
-          "ttftP50": 1013,
+          "ttftP50": 1202,
           "okRate": 100,
-          "n": 24
+          "n": 12
         },
         {
           "hour": 6,
@@ -396,12 +392,6 @@
         {
           "hour": 9,
           "ttftP50": 1010,
-          "okRate": 100,
-          "n": 12
-        },
-        {
-          "hour": 12,
-          "ttftP50": 933,
           "okRate": 100,
           "n": 12
         },
@@ -443,9 +433,9 @@
         },
         {
           "hour": 21,
-          "ttftP50": 932,
-          "okRate": 95,
-          "n": 60
+          "ttftP50": 899,
+          "okRate": 93.8,
+          "n": 48
         },
         {
           "hour": 22,
@@ -461,9 +451,9 @@
         }
       ],
       "peakDrift": {
-        "ratio": 1.52,
-        "slowHour": 0,
-        "slowTtft": 1164,
+        "ratio": 1.57,
+        "slowHour": 5,
+        "slowTtft": 1202,
         "fastHour": 18,
         "fastTtft": 764,
         "worstOkRateHour": 0,
@@ -514,10 +504,6 @@
       "uptimePct": null,
       "uptime7dPct": null,
       "daysArr": [
-        {
-          "date": "2026-10-31",
-          "status": "n"
-        },
         {
           "date": "2026-11-01",
           "status": "n"
@@ -632,6 +618,10 @@
         },
         {
           "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
           "status": "n"
         }
       ],
@@ -701,10 +691,6 @@
       "uptime7dPct": null,
       "daysArr": [
         {
-          "date": "2026-10-31",
-          "status": "n"
-        },
-        {
           "date": "2026-11-01",
           "status": "n"
         },
@@ -818,6 +804,10 @@
         },
         {
           "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
           "status": "n"
         }
       ],
@@ -886,10 +876,6 @@
       "uptime7dPct": null,
       "daysArr": [
         {
-          "date": "2026-10-31",
-          "status": "n"
-        },
-        {
           "date": "2026-11-01",
           "status": "n"
         },
@@ -1003,6 +989,10 @@
         },
         {
           "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
           "status": "n"
         }
       ],
@@ -1071,10 +1061,6 @@
       "uptime7dPct": null,
       "daysArr": [
         {
-          "date": "2026-10-31",
-          "status": "n"
-        },
-        {
           "date": "2026-11-01",
           "status": "n"
         },
@@ -1188,6 +1174,10 @@
         },
         {
           "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
           "status": "n"
         }
       ],
@@ -1256,10 +1246,6 @@
       "uptime7dPct": null,
       "daysArr": [
         {
-          "date": "2026-10-31",
-          "status": "n"
-        },
-        {
           "date": "2026-11-01",
           "status": "n"
         },
@@ -1373,6 +1359,10 @@
         },
         {
           "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
           "status": "n"
         }
       ],
@@ -1441,10 +1431,6 @@
       "uptime7dPct": null,
       "daysArr": [
         {
-          "date": "2026-10-31",
-          "status": "n"
-        },
-        {
           "date": "2026-11-01",
           "status": "n"
         },
@@ -1558,6 +1544,10 @@
         },
         {
           "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
           "status": "n"
         }
       ],
@@ -1626,10 +1616,6 @@
       "uptime7dPct": null,
       "daysArr": [
         {
-          "date": "2026-10-31",
-          "status": "n"
-        },
-        {
           "date": "2026-11-01",
           "status": "n"
         },
@@ -1743,6 +1729,10 @@
         },
         {
           "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
           "status": "n"
         }
       ],
@@ -1811,10 +1801,6 @@
       "uptime7dPct": null,
       "daysArr": [
         {
-          "date": "2026-10-31",
-          "status": "n"
-        },
-        {
           "date": "2026-11-01",
           "status": "n"
         },
@@ -1928,6 +1914,10 @@
         },
         {
           "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
           "status": "n"
         }
       ],
@@ -1996,10 +1986,6 @@
       "uptime7dPct": null,
       "daysArr": [
         {
-          "date": "2026-10-31",
-          "status": "n"
-        },
-        {
           "date": "2026-11-01",
           "status": "n"
         },
@@ -2113,6 +2099,10 @@
         },
         {
           "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
           "status": "n"
         }
       ],
@@ -2181,9 +2171,170 @@
       "uptime7dPct": null,
       "daysArr": [
         {
-          "date": "2026-10-31",
+          "date": "2026-11-01",
           "status": "n"
         },
+        {
+          "date": "2026-11-02",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-03",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-04",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-05",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-06",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-07",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-08",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-09",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-10",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-11",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-12",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-13",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-14",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-15",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-16",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-17",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-18",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-19",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-20",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-21",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-22",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-23",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-24",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-25",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-26",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-27",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-28",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "n"
+        }
+      ],
+      "errors": {
+        "429": 0,
+        "5xx": 0,
+        "timeout": 0,
+        "other": 0
+      },
+      "authExcluded": 0,
+      "speed": {
+        "ttftP50": null,
+        "ttftP95": null,
+        "tps": null,
+        "trend": []
+      },
+      "toolCalls": null,
+      "streamBurst": null,
+      "usageByModel": null,
+      "integrity": null,
+      "cache": null,
+      "hourly": [],
+      "peakDrift": null,
+      "connMs": null,
+      "connOk": null,
+      "modelCount": null,
+      "lastRun": null
+    },
+    {
+      "id": "therouter",
+      "name": "TheRouter.ai",
+      "host": "api.therouter.ai",
+      "website": "https://therouter.ai",
+      "protocols": "OpenAI",
+      "category": "Gateway",
+      "pricing": "https://therouter.ai/pricing/",
+      "probeModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "priceIdx": null,
+      "trust": null,
+      "region": null,
+      "byRegion": {},
+      "probes": 0,
+      "uptimePct": null,
+      "uptime7dPct": null,
+      "daysArr": [
         {
           "date": "2026-11-01",
           "status": "n"
@@ -2298,6 +2449,10 @@
         },
         {
           "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
           "status": "n"
         }
       ],
