@@ -235,20 +235,20 @@ test('buildReport: attaches gap when mine is given; renderReportHtml shows the g
 test('buildPriceMatrixReport: real public pricing → model×gateway matrix, cheapest per row', () => {
   const prices = {
     fetchedAt: '2026-06-13T12:55:33Z',
-    sources: { official: 'litellm', synthorai: 'https://synthorai.io/api/pricing', openrouter: 'https://openrouter.ai/api/v1/models' },
+    sources: { official: 'litellm', 'gw-a': 'https://example.com/pricing', openrouter: 'https://openrouter.ai/api/v1/models' },
     models: [
-      { model: 'gemini-2.5-flash', official: [0.3, 2.5], cells: { synthorai: [0.3, 2.5], openrouter: [0.3, 2.5] } },
-      { model: 'deepseek-v4-flash', official: null, cells: { synthorai: [0.138, 0.275], openrouter: [0.098, 0.196] } },
+      { model: 'gemini-2.5-flash', official: [0.3, 2.5], cells: { 'gw-a': [0.3, 2.5], openrouter: [0.3, 2.5] } },
+      { model: 'deepseek-v4-flash', official: null, cells: { 'gw-a': [0.138, 0.275], openrouter: [0.098, 0.196] } },
     ],
   };
-  const pm = buildPriceMatrixReport(prices, { gateways: [{ id: 'synthorai', name: 'Synthorai' }, { id: 'openrouter', name: 'OpenRouter' }], generatedAt: 't', version: '0.2.0' });
+  const pm = buildPriceMatrixReport(prices, { gateways: [{ id: 'gw-a', name: 'Gateway A' }, { id: 'openrouter', name: 'OpenRouter' }], generatedAt: 't', version: '0.2.0' });
   assert.equal(pm.kind, 'pricematrix');
-  assert.deepEqual(pm.gateways.map((g) => g.name), ['Synthorai', 'OpenRouter']);
+  assert.deepEqual(pm.gateways.map((g) => g.name), ['Gateway A', 'OpenRouter']);
   assert.equal(pm.rows.length, 2);
   // deepseek: openrouter cheaper (0.098+0.196 < 0.138+0.275)
   assert.equal(pm.rows.find((r) => r.model === 'deepseek-v4-flash').cheapest, 'openrouter');
   // gemini: idx vs official = 1.0
-  assert.equal(pm.rows[0].cells.synthorai.idx, 1);
+  assert.equal(pm.rows[0].cells['gw-a'].idx, 1);
   // no official → idx null but price still present
   assert.equal(pm.rows[1].cells.openrouter.idx, null);
   assert.deepEqual(pm.rows[1].cells.openrouter.price, [0.098, 0.196]);
@@ -256,8 +256,8 @@ test('buildPriceMatrixReport: real public pricing → model×gateway matrix, che
 
 test('renderReportHtml: renders pricematrix table, no-key caption, cheapest highlight', () => {
   const prices = { fetchedAt: '2026-06-13T12:55:33Z', sources: { official: 'litellm' },
-    models: [{ model: 'deepseek-v4-flash', official: null, cells: { synthorai: [0.138, 0.275], openrouter: [0.098, 0.196] } }] };
-  const pm = buildPriceMatrixReport(prices, { gateways: [{ id: 'synthorai', name: 'Synthorai' }, { id: 'openrouter', name: 'OpenRouter' }], generatedAt: 't', version: '0.2.0' });
+    models: [{ model: 'deepseek-v4-flash', official: null, cells: { 'gw-a': [0.138, 0.275], openrouter: [0.098, 0.196] } }] };
+  const pm = buildPriceMatrixReport(prices, { gateways: [{ id: 'gw-a', name: 'Gateway A' }, { id: 'openrouter', name: 'OpenRouter' }], generatedAt: 't', version: '0.2.0' });
   const html = renderReportHtml(pm);
   assert.ok(html.includes('Price comparison'), 'pricematrix title');
   assert.ok(html.includes('no key needed'), 'no-key honesty caption');

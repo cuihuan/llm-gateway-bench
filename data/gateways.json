@@ -1,17 +1,5 @@
 [
   {
-    "id": "synthorai",
-    "name": "Synthorai",
-    "website": "https://synthorai.io",
-    "baseUrl": "https://synthorai.io",
-    "protocol": "openai",
-    "authEnv": "SYNTHORAI_API_KEY",
-    "probeModels": ["gemini-2.5-flash", "claude-haiku-4-5-20251001", "deepseek-v4-flash", "gpt-5.4-nano"],
-    "pricingUrl": "https://synthorai.io/api/pricing",
-    "tags": ["gateway", "openai-compatible", "anthropic-compatible"],
-    "notes": "Multi-protocol gateway: /v1/chat/completions, /v1/messages, public pricing API."
-  },
-  {
     "id": "openrouter",
     "name": "OpenRouter",
     "website": "https://openrouter.ai",

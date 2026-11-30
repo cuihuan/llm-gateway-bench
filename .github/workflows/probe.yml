@@ -23,7 +23,6 @@ jobs:
     timeout-minutes: 30
     # Each gateway key is promoted to job level, shared by both the probe and the matrix cross-comparison steps (gateways missing a key are skipped automatically).
     env:
-      SYNTHORAI_API_KEY: ${{ secrets.SYNTHORAI_API_KEY }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       AIHUBMIX_API_KEY: ${{ secrets.AIHUBMIX_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

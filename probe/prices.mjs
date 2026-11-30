@@ -4,7 +4,6 @@
 //
 // Sources (all public, no auth):
 //   - official baseline: litellm model_prices_and_context_window.json
-//   - synthorai:         GET https://synthorai.io/api/pricing
 //   - openrouter:        GET https://openrouter.ai/api/v1/models
 //   - models.dev:        GET https://models.dev/api.json  (curated-from-official,
 //                        a third consensus vote alongside litellm — not a live
@@ -35,16 +34,6 @@ export function officialPrice(litellmTable, keys) {
     if (p) return p;
   }
   return null;
-}
-
-/** synthorai /api/pricing rows (already USD/1M, may repeat per channel) → cheapest [in, out] */
-export function cheapestSynthorai(rows, alias) {
-  const hits = (rows ?? []).filter(
-    (r) => r.model === alias && typeof r.input_per_m === 'number' && typeof r.output_per_m === 'number',
-  );
-  if (!hits.length) return null;
-  const best = hits.reduce((a, b) => (a.input_per_m + a.output_per_m <= b.input_per_m + b.output_per_m ? a : b));
-  return [round3(best.input_per_m), round3(best.output_per_m)];
 }
 
 /** models.dev api.json (cost already USD per 1M) → [inPerM, outPerM]; ref = "provider/id" */
@@ -88,7 +77,7 @@ async function tryFetch(label, fn) {
  * previous snapshot's value for that source's column; a non-null source wins
  * even when the model is missing from it (delisted ⇒ cell goes null).
  */
-export function buildModels(tracked, { litellm, synthorai, openrouter, modelsdev }, prevModels) {
+export function buildModels(tracked, { litellm, openrouter, modelsdev }, prevModels) {
   const prevById = new Map((prevModels ?? []).map((m) => [m.model, m]));
   return tracked.map((t) => {
     const prev = prevById.get(t.id);
@@ -96,7 +85,6 @@ export function buildModels(tracked, { litellm, synthorai, openrouter, modelsdev
       model: t.id,
       official: litellm ? officialPrice(litellm, t.litellm) : prev?.official ?? null,
       cells: {
-        synthorai: synthorai ? cheapestSynthorai(synthorai, t.aliases.synthorai) : prev?.cells?.synthorai ?? null,
         openrouter: openrouter ? fromOpenRouter(openrouter, t.aliases.openrouter) : prev?.cells?.openrouter ?? null,
         modelsdev: modelsdev ? fromModelsDev(modelsdev, t.aliases.modelsdev) : prev?.cells?.modelsdev ?? null,
       },
@@ -107,22 +95,20 @@ export function buildModels(tracked, { litellm, synthorai, openrouter, modelsdev
 async function main() {
   const tracked = JSON.parse(await readFile(new URL('../data/tracked-models.json', import.meta.url), 'utf8'));
   const litellm = await tryFetch('litellm', () => fetchJson(LITELLM_URL));
-  const synthorai = await tryFetch('synthorai', async () => (await fetchJson('https://synthorai.io/api/pricing')).data);
   const openrouter = await tryFetch('openrouter', async () => (await fetchJson('https://openrouter.ai/api/v1/models')).data);
   const modelsdev = await tryFetch('models.dev', () => fetchJson(MODELSDEV_URL));
-  if (!litellm && !synthorai && !openrouter && !modelsdev) {
+  if (!litellm && !openrouter && !modelsdev) {
     console.error('[prices] all sources failed, keeping existing snapshot');
     process.exit(1);
   }
   let prev = null;
   try { prev = JSON.parse(await readFile(new URL('../data/prices.json', import.meta.url), 'utf8')); } catch {}
-  const models = buildModels(tracked, { litellm, synthorai, openrouter, modelsdev }, prev?.models);
+  const models = buildModels(tracked, { litellm, openrouter, modelsdev }, prev?.models);
   const out = {
     fetchedAt: new Date().toISOString(),
     unit: 'USD per 1M tokens [input, output]',
     sources: {
       official: 'litellm',
-      synthorai: 'https://synthorai.io/api/pricing',
       openrouter: 'https://openrouter.ai/api/v1/models',
       modelsdev: 'https://models.dev/api.json',
     },

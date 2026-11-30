@@ -29,11 +29,11 @@ comparing tool-call validity rate, tokenizer behavior, output distribution, and 
 | Tier | Criteria | Examples |
 |---|---|---|
 | `good` | Has a **formal public policy** (privacy policy/ToS/official docs) with favorable terms: not used for training by default, not retained by default or only short-term for troubleshooting | OpenAI, Together, Groq, SiliconFlow (both items good) |
-| `warn` | Has a formal policy but with terms needing caution (trained by default with only opt-out, data stored in a specific jurisdiction, broad retention scope or no explicit period), **or** only a marketing-style self-claim without formal policy docs / not independently verified | DeepSeek, Moonshot (trained by default + in-territory); OpenRouter, AiHubMix (retention only warn, training good); Synthorai (self-claim, no docs) |
+| `warn` | Has a formal policy but with terms needing caution (trained by default with only opt-out, data stored in a specific jurisdiction, broad retention scope or no explicit period), **or** only a marketing-style self-claim without formal policy docs / not independently verified | DeepSeek, Moonshot (trained by default + in-territory); OpenRouter, AiHubMix (retention only warn, training good) |
 | `bad` | Policy explicitly states user content is used for training with no opt-out, or publicly admits resale/leakage | (none currently) |
 | `unknown` | Verified but the policy is **silent** on this sub-item (with the source noted), or not yet annotated (`to be annotated`, `evidence:null`) | OhMyGPT training item |
 
-Two iron rules: (1) anything lacking formal policy docs and having only a homepage slogan is **at most `warn`**, never `good`; (2) **related parties are judged strictly** and don't get a higher tier for the relationship (see the conflict-of-interest disclosure in the `synthorai` annotation).
+Two iron rules: (1) anything lacking formal policy docs and having only a homepage slogan is **at most `warn`**, never `good`; (2) **related parties are judged strictly** and don't get a higher tier for the relationship. The maintainer's own gateways (Runix, and Synthorai since 2026-11-30) are not benchmarked at all; see the standing disclosure in the README.
 
 ## Dimension 2: Price — "is it cheap? where does it stand vs others?"
 

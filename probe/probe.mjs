@@ -45,7 +45,7 @@ Examples:
   # Probe one model on an arbitrary endpoint (results to stdout, not written to disk)
   PROBE_KEY=sk-... node probe/probe.mjs --url https://api.example.com --model gpt-4o-mini --samples 3
   # Probe one configured gateway and write to disk, for aggregation
-  SYNTHORAI_API_KEY=sk-... node probe/probe.mjs --gateway synthorai --out data/results
+  OPENROUTER_API_KEY=sk-... node probe/probe.mjs --gateway openrouter --out data/results
 
 Each probe also measures: streaming TTFT/throughput, success rate, tool-call forwarding, fake
 streaming, CJK integrity, context truncation, model echo, usage recompute. The verdict logic lives

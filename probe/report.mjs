@@ -121,7 +121,7 @@ export function buildBaselineRef(siteData) {
 
 /** Build a 'classic models × gateways price comparison' report (pure function) from the public
  *  pricing snapshot (data/prices.json). Prices come from public pricing APIs (official litellm /
- *  synthorai / openrouter), so **no key is needed** — this comparison is real data and can ship
+ *  openrouter / models.dev), so **no key is needed** — this comparison is real data and can ship
  *  immediately. Each model marks the cheapest gateway. */
 export function buildPriceMatrixReport(prices, { gateways = [], region = 'Public pricing API', generatedAt, version = '0.0.0' } = {}) {
   const gwName = new Map((gateways ?? []).map((g) => [g.id, g.name]));

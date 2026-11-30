@@ -94,7 +94,7 @@ test('data/tracked-models.json: shape, unique ids, complete price aliases', () =
     assert.ok(Array.isArray(t.litellm) && t.litellm.length > 0 && t.litellm.every((k) => typeof k === 'string'),
       `${t.id} litellm should be a non-empty string array (litellm keys for the official baseline price)`);
     assert.ok(t.aliases && typeof t.aliases === 'object', `${t.id} missing aliases object`);
-    for (const src of ['synthorai', 'openrouter']) {
+    for (const src of ['openrouter']) {
       assert.ok(typeof t.aliases[src] === 'string' && t.aliases[src], `${t.id} aliases.${src} should be a non-empty string`);
     }
   }
@@ -106,7 +106,7 @@ test('data/prices.json: shape, sources, valid price cells, refs tracked models',
   const p = readJson('data/prices.json');
   assert.ok(p.unit && p.fetchedAt, 'prices missing unit/fetchedAt');
   assert.ok(p.sources && typeof p.sources === 'object', 'prices missing sources');
-  for (const k of ['official', 'synthorai', 'openrouter']) assert.ok(p.sources[k], `prices.sources missing ${k}`);
+  for (const k of ['official', 'openrouter']) assert.ok(p.sources[k], `prices.sources missing ${k}`);
   assert.ok(Array.isArray(p.models) && p.models.length > 0, 'prices.models should be a non-empty array');
   // Price tuple: null (missing price / not listed) or exactly [inputPrice, outputPrice], two non-negative numbers.
   const okCell = (c) => c === null || (Array.isArray(c) && c.length === 2 && c.every((n) => typeof n === 'number' && n >= 0));

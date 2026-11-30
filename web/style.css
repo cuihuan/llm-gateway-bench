@@ -1,6 +1,6 @@
 /* ============================================================
    LLM Gateway Bench — shared visual system
-   Style inspired by synthorai.io: light, generous whitespace, Inter / IBM Plex Mono,
+   Light theme, generous whitespace, Inter / IBM Plex Mono,
    slate grayscale + indigo accent, soft-shadowed white cards, readability first.
    Shared across all pages (index / article / articles); class names are identical
    to the original dark version, so the JS rendering logic needs no changes.

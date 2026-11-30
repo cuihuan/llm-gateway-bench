@@ -85,7 +85,7 @@ Open **https://cuihuan.github.io/llm-gateway-bench/**, top to bottom:
 - [docs/COMPARE-TO-BEST.md](docs/COMPARE-TO-BEST.md), [docs/PRODUCT-SPEC.md](docs/PRODUCT-SPEC.md) — design and data model.
 
 **Operator-only Terminal-Bench console**
-- `npm run router-bench` serves `/benchmark/testRouter/`: enter only the SynthorAI and NIBRoute keys, choose a shared model, task and trial count, then retain status and reports. The endpoint addresses are pinned server-side. SynthorAI is the maintainer's own gateway (see the standing disclosure under Fairness · Methodology), so treat these comparisons as operator notes, not rankings.
+- `npm run router-bench` serves `/benchmark/testRouter/`: enter only the SynthorAI and NIBRoute keys, choose a shared model, task and trial count, then retain status and reports. The endpoint addresses are pinned server-side. SynthorAI is the maintainer's own gateway and is not on the leaderboard (see the standing disclosure under Fairness · Methodology), so treat these comparisons as operator notes, not rankings.
 - It runs only on the operator's Docker-capable Linux runner, which holds the keys server-side. The page itself is published with the GitHub Pages site, so it carries the same disclosure, but without that runner it does nothing. See [runner/README.md](runner/README.md).
 
 ---
@@ -135,7 +135,7 @@ Each dimension: **what · why it matters · how it's measured · red flag.**
 ```
 GitHub Actions (every 6h cron)
   ├─ probe/probe.mjs     black-box probe each gateway × model → data/results/
-  ├─ probe/prices.mjs    pull public pricing (litellm/synthorai/openrouter) → data/prices.json
+  ├─ probe/prices.mjs    pull public pricing (litellm/openrouter/models.dev) → data/prices.json
   ├─ probe/matrix.mjs    classic-model × gateway matrix → web/reports/matrix-*.json
   └─ probe/aggregate.mjs aggregate results + annotations + prices → web/data.json (+ price matrix)
         └─ web/*.html    static render (GitHub Pages); browser & CLI share one render fn
@@ -177,7 +177,7 @@ Where we sit: **user-perspective, black-box, trust-first** benchmarking of OpenA
 - The probe scripts, detection prompts, decision thresholds, raw data, and aggregation logic are **all open source** — anyone can reproduce them with their own key.
 - The leaderboard has **no black-box weighted score**; each dimension is its own column. Policy claims must carry an **evidence link + date**; when missing they are recorded as "—" and **never fabricated**.
 - When the maintainer has a conflict of interest with a gateway, it is **disclosed** inline in the entry.
-- **Standing disclosure:** the maintainer runs two commercial LLM gateways. [Runix](https://runixcloud.io) is **not** benchmarked here and holds no entry on the leaderboard. [Synthorai](https://synthorai.io) **is** probed like every other gateway: its leaderboard entry carries an inline conflict-of-interest note, and its retention and training columns are held at `warn` even though its privacy policy (updated 2026-07-10) states zero prompt retention by default and no training on customer content, because a tier the maintainer sets for their own gateway should come from an unaffiliated review (see [docs/methodology.md](docs/methodology.md)). Numbers a maintainer publishes for their own gateway deserve less trust than anyone else's, so reproduce them with your own key before relying on them; the probe scripts treat every endpoint the same. The operator-only console above uses SynthorAI as its baseline, and its page and reports carry the same disclosure.
+- **Standing disclosure:** the maintainer runs two commercial LLM gateways, [Runix](https://runixcloud.io) and [Synthorai](https://synthorai.io). Neither is benchmarked here and neither holds an entry on the leaderboard or in the price matrix: a maintainer publishing numbers for their own gateway alongside competitors is not a number anyone should trust. Synthorai was probed until 2026-11-30 and was removed that day; its earlier raw probe results stay in `data/results/` as part of the record, and the dashboard no longer reads them. The probe scripts work against either gateway the same as any other endpoint if you want to run them yourself with your own key. The operator-only console above uses SynthorAI as its baseline, and its page and reports carry the same disclosure.
 
 Methodology in brief — every 6h via GitHub Actions, fixed-prompt streaming requests, 3 samples/model reported as percentiles, concurrency ≤4 (this is dial-testing, not load-testing); time-of-day profiling uses real timestamps to account for cron jitter. Full definitions: [docs/methodology.md](docs/methodology.md).
 

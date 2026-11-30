@@ -319,14 +319,6 @@ function seeded(seed){ let s=seed; return ()=> (s = (s*9301+49297)%233280)/23328
 const DEMO = {
   lastProbe:'2026-06-10 07:59 UTC', windowDays:30, runCount:120, region:'gh-us (demo)',
   gateways: [
-    { id:'synthorai', name:'Synthorai', host:'synthorai.io', website:'https://synthorai.io',
-      protocols:'OpenAI · Anthropic', connMs:327, uptime:99.72, ttft:480, tps:86, priceIdx:0.92, models:46,
-      probeModels:['deepseek-v4-flash','gemini-2.5-flash'], pricing:'https://synthorai.io/api/pricing',
-      probes:120, authExcluded:0, errors:{ '429':2, '5xx':0, timeout:1, other:0 },
-      trust:{ level:'ok', levelText:'Direct Verified', channel:'Official Direct',
-        verify:{cls:'good', text:'cross-check 12/12 passed'}, prompt:{cls:'good', bdg:'ok', text:'no content retained'},
-        train:{cls:'good', text:'No'}, entity:'disclosed', invoice:'supported',
-        evidence:{url:'#', text:'policy source · 2026-06'}, disclosure:null } },
     { id:'openrouter', name:'OpenRouter', host:'openrouter.ai', website:'https://openrouter.ai',
       protocols:'OpenAI', connMs:88, uptime:99.41, ttft:620, tps:74, priceIdx:1.00, models:320,
       probeModels:['openai/gpt-4o-mini','google/gemini-2.5-flash'], pricing:'https://openrouter.ai/models',
@@ -354,13 +346,13 @@ const DEMO = {
   ],
   priceModels: [
     { model:'claude-sonnet-4-5', official:[3.0,15.0],
-      cells:{ synthorai:[2.7,13.5], openrouter:[3.0,15.0], aihubmix:[2.4,12.0], 'openai-direct':null } },
+      cells:{ openrouter:[3.0,15.0], aihubmix:[2.4,12.0], 'openai-direct':null } },
     { model:'gpt-4o-mini', official:[0.15,0.6],
-      cells:{ synthorai:[0.14,0.55], openrouter:[0.15,0.6], aihubmix:[0.12,0.5], 'openai-direct':[0.15,0.6] } },
+      cells:{ openrouter:[0.15,0.6], aihubmix:[0.12,0.5], 'openai-direct':[0.15,0.6] } },
     { model:'gemini-2.5-flash', official:[0.30,2.5],
-      cells:{ synthorai:[0.27,2.2], openrouter:[0.30,2.5], aihubmix:[0.26,2.1], 'openai-direct':null } },
+      cells:{ openrouter:[0.30,2.5], aihubmix:[0.26,2.1], 'openai-direct':null } },
     { model:'deepseek-v4-flash', official:[0.27,1.1],
-      cells:{ synthorai:[0.25,1.0], openrouter:[0.27,1.1], aihubmix:[0.22,0.9], 'openai-direct':null } },
+      cells:{ openrouter:[0.27,1.1], aihubmix:[0.22,0.9], 'openai-direct':null } },
   ],
 };
 DEMO.gateways.forEach((g,gi)=>{
@@ -371,10 +363,10 @@ DEMO.gateways.forEach((g,gi)=>{
   g.streamBurst = { suspect: 0, total: g.probeModels.length };
   const n = g.probeModels.length;
   // Demo: aihubmix deliberately shows CJK failing (quantization degradation) to illustrate a red state
-  g.integrity = { modelEcho:{ok:n,total:n}, cjk:{ok: gi===2?n-1:n, total:n}, needle:{ok:n,total:n} };
+  g.integrity = { modelEcho:{ok:n,total:n}, cjk:{ok: g.id==='aihubmix'?n-1:n, total:n}, needle:{ok:n,total:n} };
   g.category = g.id==='openai-direct' ? 'Official Direct' : 'Gateway';
-  // Demo: synthorai / official-direct hit prompt cache, the rest don't (illustrates red/green for the cache dimension)
-  g.cache = { supported: (gi===0||g.id==='openai-direct')?n:0, reported:n, total:n };
+  // Demo: openrouter / official-direct hit prompt cache, the rest don't (illustrates red/green for the cache dimension)
+  g.cache = { supported: (g.id==='openrouter'||g.id==='openai-direct')?n:0, reported:n, total:n };
   g.fpScore = fpScoreOf(g);
   g.usageByModel = g.probeModels.map(m=>({ model:m.split('/').pop(), charsPerToken: 3.5+(gi*0.3)%1.5, promptTokens: 30+gi }));
   const rnd = seeded(gi*7+3);
