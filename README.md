@@ -86,7 +86,7 @@ Open **https://cuihuan.github.io/llm-gateway-bench/**, top to bottom:
 
 **Operator-only Terminal-Bench console**
 - `npm run router-bench` serves `/benchmark/testRouter/`: enter only the SynthorAI and NIBRoute keys, choose a shared model, task and trial count, then retain status and reports. The endpoint addresses are pinned server-side. SynthorAI is the maintainer's own gateway and is not on the leaderboard (see the standing disclosure under Fairness · Methodology), so treat these comparisons as operator notes, not rankings.
-- It runs only on the operator's Docker-capable Linux runner, which holds the keys server-side. The page itself is published with the GitHub Pages site, so it carries the same disclosure, but without that runner it does nothing. See [runner/README.md](runner/README.md).
+- It runs only on the operator's Docker-capable Linux runner, which holds the keys server-side and serves the page itself; since 2026-11-30 the page is excluded from the GitHub Pages site. See [runner/README.md](runner/README.md).
 
 ---
 
