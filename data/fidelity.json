@@ -4,7 +4,7 @@
     {
       "name": "litellm",
       "version": "1.111.1",
-      "measuredAt": "2026-11-30T02:16:38.352Z",
+      "measuredAt": "2026-11-30T03:02:36.103Z",
       "env": {
         "runner": "github-actions",
         "node": "v22.23.5",
@@ -28,6 +28,12 @@
       "usage": {
         "pass": true,
         "note": "usage relayed (total_tokens=14)"
+      },
+      "debug": {
+        "tool_status": 200,
+        "tool_snippet": "{\"id\":\"chatcmpl-tool\",\"created\":0,\"model\":\"mock-model\",\"object\":\"chat.completion\",\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"location\\\":\\\"S",
+        "stream_status": 200,
+        "stream_snippet": "data: {\"id\":\"chatcmpl-stream\",\"created\":1796007756,\"model\":\"mock-model\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}]} data: {\"id\":\"chatcmpl-stream\",\"created\":1796007756,\"model\":\"m"
       }
     },
     {
@@ -57,6 +63,17 @@
       "usage": {
         "pass": false,
         "note": "no usage in stream — billing cannot be reconciled"
+      },
+      "last_attempt": {
+        "measuredAt": "2026-11-30T03:02:36.459Z",
+        "version": "1.15.2",
+        "inconclusive_reason": "the streaming request returned an error: no clean measurement",
+        "debug": {
+          "tool_status": 200,
+          "tool_snippet": "{\"id\":\"chatcmpl-tool\",\"object\":\"chat.completion\",\"created\":0,\"model\":\"mock-model\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_abc123\",\"type\":\"function\",\"function\":{\"name\":",
+          "stream_status": 500,
+          "stream_snippet": "{\"status\":\"failure\",\"message\":\"Something went wrong\"}"
+        }
       }
     },
     {
@@ -88,9 +105,85 @@
         "note": "usage relayed (total_tokens=14)"
       },
       "last_attempt": {
-        "measuredAt": "2026-11-30T02:16:43.208Z",
+        "measuredAt": "2026-11-30T03:02:40.646Z",
         "version": "docker-sha256:5d36913face0",
-        "inconclusive_reason": "setup, not fidelity: this Bifrost image started but answered the harness readiness check (/metrics) with HTTP 403, and both probe requests came back without tool_calls or stream chunks; the probe recorded no status codes then, so the result is not a verdict (the guard added on 2026-11-30 now marks such runs inconclusive)"
+        "inconclusive_reason": "both requests returned an error (HTTP status or error envelope): no clean measurement, setup/auth/compat rather than a fidelity verdict",
+        "debug": {
+          "tool_status": 401,
+          "tool_snippet": "{\"type\":\"virtual_key_required\",\"is_bifrost_error\":false,\"status_code\":401,\"error\":{\"message\":\"virtual key is required. Provide a virtual key via the x-bf-vk header.\"},\"extra_fields\":{\"routing_info\":{},\"provider\":\"openai\"",
+          "stream_status": 401,
+          "stream_snippet": "{\"type\":\"virtual_key_required\",\"is_bifrost_error\":false,\"status_code\":401,\"error\":{\"message\":\"virtual key is required. Provide a virtual key via the x-bf-vk header.\"},\"extra_fields\":{\"routing_info\":{},\"provider\":\"openai\""
+        }
+      }
+    },
+    {
+      "name": "gomodel",
+      "version": "docker-sha256:f5c32817927d",
+      "measuredAt": "2026-11-30T03:02:40.878Z",
+      "env": {
+        "runner": "github-actions",
+        "node": "v22.23.5",
+        "platform": "linux"
+      },
+      "verdict": {
+        "score": "3/3",
+        "tool_calls": true,
+        "streaming": true,
+        "stream_usage": true
+      },
+      "tool": {
+        "pass": true,
+        "note": "tool_call relayed intact"
+      },
+      "stream": {
+        "pass": true,
+        "note": "7 chunks, content intact",
+        "chunks": 7
+      },
+      "usage": {
+        "pass": true,
+        "note": "usage relayed (total_tokens=14)"
+      },
+      "debug": {
+        "tool_status": 200,
+        "tool_snippet": "{\"id\":\"chatcmpl-tool\",\"object\":\"chat.completion\",\"model\":\"mock-model\",\"provider\":\"openai\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"id\":\"call_abc123\",\"type\":\"function\",\"function\":{\"name\":\"g",
+        "stream_status": 200,
+        "stream_snippet": "data: {\"id\":\"chatcmpl-stream\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"mock-model\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}]} data: {\"id\":\"chatcmpl-stream\",\"object\":\"chat.comp"
+      }
+    },
+    {
+      "name": "kaeso",
+      "version": "0.7.4",
+      "measuredAt": "2026-11-30T03:02:41.065Z",
+      "env": {
+        "runner": "github-actions",
+        "node": "v22.23.5",
+        "platform": "linux"
+      },
+      "verdict": {
+        "score": "3/3",
+        "tool_calls": true,
+        "streaming": true,
+        "stream_usage": true
+      },
+      "tool": {
+        "pass": true,
+        "note": "tool_call relayed intact"
+      },
+      "stream": {
+        "pass": true,
+        "note": "7 chunks, content intact",
+        "chunks": 7
+      },
+      "usage": {
+        "pass": true,
+        "note": "usage relayed (total_tokens=14)"
+      },
+      "debug": {
+        "tool_status": 200,
+        "tool_snippet": "{\"id\":\"chatcmpl-tool\",\"object\":\"chat.completion\",\"model\":\"mock-model\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"call_abc123\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"",
+        "stream_status": 200,
+        "stream_snippet": "data: {\"id\":\"chatcmpl-stream\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"mock-model\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":null}]} data: {\"id\":\"chatcmpl-stream\",\"object\":\"chat.comp"
       }
     }
   ]
