@@ -103,5 +103,6 @@ test('report pools A/B, compares normalized costs, and includes all three dimens
   assert.match(report, /Cost per trial \(USD, estimate\) \| \$0.2000 \| \$0.2000/);
   assert.match(report, /Cache hit rate \(input tokens\) \| 80.0% \| 80.0%/);
   assert.match(report, /not verified router charges/);
+  assert.match(report, /Disclosure: the maintainer of this repository develops and operates SynthorAI/);
   assert.doesNotMatch(report, /session JSONL/);
 });

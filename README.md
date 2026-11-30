@@ -85,7 +85,7 @@ Open **https://cuihuan.github.io/llm-gateway-bench/**, top to bottom:
 - [docs/COMPARE-TO-BEST.md](docs/COMPARE-TO-BEST.md), [docs/PRODUCT-SPEC.md](docs/PRODUCT-SPEC.md) — design and data model.
 
 **Operator-only Terminal-Bench console**
-- `npm run router-bench` serves `/benchmark/testRouter/`: enter only the SynthorAI and NIBRoute keys, choose a shared model, task and trial count, then retain status and reports. The endpoint addresses are pinned server-side.
+- `npm run router-bench` serves `/benchmark/testRouter/`: enter only the SynthorAI and NIBRoute keys, choose a shared model, task and trial count, then retain status and reports. The endpoint addresses are pinned server-side. SynthorAI is the maintainer's own gateway (see the standing disclosure under Fairness · Methodology), so treat these comparisons as operator notes, not rankings.
 - This needs a Docker-capable Linux runner and is intentionally not part of the public static GitHub Pages deployment. See [runner/README.md](runner/README.md).
 
 ---
@@ -177,7 +177,7 @@ Where we sit: **user-perspective, black-box, trust-first** benchmarking of OpenA
 - The probe scripts, detection prompts, decision thresholds, raw data, and aggregation logic are **all open source** — anyone can reproduce them with their own key.
 - The leaderboard has **no black-box weighted score**; each dimension is its own column. Policy claims must carry an **evidence link + date**; when missing they are recorded as "—" and **never fabricated**.
 - When the maintainer has a conflict of interest with a gateway, it is **disclosed** inline in the entry.
-- **Standing disclosure:** the maintainer runs [Runix](https://runixcloud.io), a commercial LLM gateway. It is **not** benchmarked here and holds no entry on the leaderboard — a maintainer publishing numbers for their own gateway alongside competitors is not a number anyone should trust. The probe scripts work against it the same as any other endpoint if you want to run them yourself with your own key.
+- **Standing disclosure:** the maintainer runs two commercial LLM gateways. [Runix](https://runixcloud.io) is **not** benchmarked here and holds no entry on the leaderboard. [Synthorai](https://synthorai.io) **is** probed like every other gateway: its leaderboard entry carries an inline conflict-of-interest note, and its retention and training columns stay at `warn` because they rest on self-claims without formal policy documents (see [docs/methodology.md](docs/methodology.md)). Numbers a maintainer publishes for their own gateway deserve less trust than anyone else's, so reproduce them with your own key before relying on them; the probe scripts treat every endpoint the same. The operator-only console below uses SynthorAI as its baseline, and its reports carry the same disclosure.
 
 Methodology in brief — every 6h via GitHub Actions, fixed-prompt streaming requests, 3 samples/model reported as percentiles, concurrency ≤4 (this is dial-testing, not load-testing); time-of-day profiling uses real timestamps to account for cron jitter. Full definitions: [docs/methodology.md](docs/methodology.md).
 

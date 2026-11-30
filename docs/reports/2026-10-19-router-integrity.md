@@ -6,6 +6,8 @@ Model: claude-opus-4-8 · Task: regex-log · Agent: claude-code
 
 SynthorAI A and B are pooled. Compare cost per trial and per successful task because the baseline runs twice as many trials.
 
+Disclosure: the maintainer of this repository develops and operates SynthorAI, the baseline here. This comparison comes from the operator-only console and is not part of the public leaderboard.
+
 ## Overview
 
 | Metric | SynthorAI | NIBRoute |

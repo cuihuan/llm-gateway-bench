@@ -12,6 +12,8 @@ const integer = (value) => value === null ? 'N/A' : value.toLocaleString('en-US'
 const mean = (values) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
 const ratio = (numerator, denominator) => numerator !== null && denominator > 0 ? numerator / denominator : null;
 
+export const DISCLOSURE = 'Disclosure: the maintainer of this repository develops and operates SynthorAI, the baseline here. This comparison comes from the operator-only console and is not part of the public leaderboard.';
+
 async function walk(directory) {
   const output = [];
   let entries;
@@ -111,7 +113,8 @@ export async function buildReport(jobsDirectory, input = {}) {
   const routes = groups.map((group, index) => summarizeTrials(group, perJob * (index === 0 ? 2 : 1)));
   const lines = ['# Router Comparison Report', '',
     `Model: ${safeText(input.model || '-')} · Task: ${safeText(input.task || groups[0][0]?.task || '-')} · Agent: ${safeText(input.agent || 'claude-code')}`, '',
-    'SynthorAI A and B are pooled. Compare cost per trial and per successful task because the baseline runs twice as many trials.', ''];
+    'SynthorAI A and B are pooled. Compare cost per trial and per successful task because the baseline runs twice as many trials.', '',
+    DISCLOSURE, ''];
   if (input.runId) lines.splice(2, 0, `Run: ${safeText(input.runId)} · Generated (UTC): ${safeText(input.generatedAt || '-')}`, '');
   const table = (rows) => {
     lines.push(`| Metric | ${labels.map(safeText).join(' | ')} |`, `|---|${labels.map(() => '---:').join('|')}|`);
