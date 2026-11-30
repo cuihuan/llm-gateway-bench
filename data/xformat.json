@@ -38,39 +38,48 @@
     },
     {
       "name": "bifrost",
-      "version": "docker-sha256:5d36913face0",
-      "measuredAt": "2026-11-30T02:16:54.159Z",
+      "version": "docker-sha256:65854fd1941b",
+      "measuredAt": "2026-10-03T09:26:50.514Z",
       "env": {
         "runner": "github-actions",
-        "node": "v22.23.5",
+        "node": "v22.23.3",
         "platform": "linux"
       },
-      "inconclusive": true,
-      "inconclusive_reason": "both endpoints returned an error/exception body — no clean measurement (setup/compat, not a fidelity verdict)",
       "verdict": {
-        "score": "0/3",
-        "tool_use": false,
-        "streaming": false,
-        "stream_usage": false
+        "score": "3/3",
+        "tool_use": true,
+        "streaming": true,
+        "stream_usage": true
       },
       "tool": {
-        "pass": false,
-        "note": "no Anthropic content array in relayed response"
+        "pass": true,
+        "note": "tool_use translated intact (name + parsed input)"
       },
       "stream": {
-        "pass": false,
-        "note": "only 0 text_delta event(s) — collapsed/buffered",
-        "deltas": 0
+        "pass": true,
+        "note": "4 text_delta events, content intact",
+        "deltas": 4
       },
       "usage": {
-        "pass": false,
-        "note": "message_delta usage output_tokens=0/absent — Anthropic-path billing cannot be reconciled"
+        "pass": true,
+        "note": "output_tokens=4 in message_delta (matches upstream)"
       },
       "debug": {
-        "tool_status": 401,
-        "tool_snippet": "{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"virtual key is required. Provide a virtual key via the x-bf-vk header.\"}}",
-        "stream_status": 401,
-        "stream_snippet": "{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"virtual key is required. Provide a virtual key via the x-bf-vk header.\"}}"
+        "tool_status": 200,
+        "tool_snippet": "{\"id\":\"resp_mock\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_abc123\",\"name\":\"get_weather\",\"input\":{\"location\":\"San Francisco\",\"unit\":\"celsius\"}}],\"model\":\"mock-model\",\"stop_reason\":\"tool",
+        "stream_status": 200,
+        "stream_snippet": "event: message_start data: {\"type\":\"message_start\",\"message\":{\"id\":\"resp_mock\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"mock-model\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"cach"
+      },
+      "last_attempt": {
+        "measuredAt": "2026-11-30T02:16:54.159Z",
+        "version": "docker-sha256:5d36913face0",
+        "inconclusive_reason": "both endpoints returned an error/exception body — no clean measurement (setup/compat, not a fidelity verdict)",
+        "debug": {
+          "tool_status": 401,
+          "tool_snippet": "{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"virtual key is required. Provide a virtual key via the x-bf-vk header.\"}}",
+          "stream_status": 401,
+          "stream_snippet": "{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"virtual key is required. Provide a virtual key via the x-bf-vk header.\"}}"
+        }
       }
     },
     {

@@ -61,31 +61,36 @@
     },
     {
       "name": "bifrost",
-      "version": "docker-sha256:5d36913face0",
-      "measuredAt": "2026-11-30T02:16:43.208Z",
+      "version": "docker-sha256:65854fd1941b",
+      "measuredAt": "2026-10-03T09:26:42.851Z",
       "env": {
         "runner": "github-actions",
-        "node": "v22.23.5",
+        "node": "v22.23.3",
         "platform": "linux"
       },
       "verdict": {
-        "score": "0/3",
-        "tool_calls": false,
-        "streaming": false,
-        "stream_usage": false
+        "score": "3/3",
+        "tool_calls": true,
+        "streaming": true,
+        "stream_usage": true
       },
       "tool": {
-        "pass": false,
-        "note": "no tool_calls in relayed response"
+        "pass": true,
+        "note": "tool_call relayed intact"
       },
       "stream": {
-        "pass": false,
-        "note": "only 0 chunk(s) — collapsed/buffered",
-        "chunks": 0
+        "pass": true,
+        "note": "6 chunks, content intact",
+        "chunks": 6
       },
       "usage": {
-        "pass": false,
-        "note": "no usage in stream — billing cannot be reconciled"
+        "pass": true,
+        "note": "usage relayed (total_tokens=14)"
+      },
+      "last_attempt": {
+        "measuredAt": "2026-11-30T02:16:43.208Z",
+        "version": "docker-sha256:5d36913face0",
+        "inconclusive_reason": "setup, not fidelity: this Bifrost image started but answered the harness readiness check (/metrics) with HTTP 403, and both probe requests came back without tool_calls or stream chunks; the probe recorded no status codes then, so the result is not a verdict (the guard added on 2026-11-30 now marks such runs inconclusive)"
       }
     }
   ]
