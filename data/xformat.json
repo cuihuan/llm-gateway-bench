@@ -3,48 +3,46 @@
   "results": [
     {
       "name": "litellm",
-      "version": "1.106.6",
-      "measuredAt": "2026-11-03T11:21:57.297Z",
+      "version": "1.111.1",
+      "measuredAt": "2026-11-30T02:16:53.922Z",
       "env": {
         "runner": "github-actions",
-        "node": "v22.23.4",
+        "node": "v22.23.5",
         "platform": "linux"
       },
-      "inconclusive": true,
-      "inconclusive_reason": "both endpoints returned an error/exception body — no clean measurement (setup/compat, not a fidelity verdict)",
       "verdict": {
-        "score": "0/3",
-        "tool_use": false,
-        "streaming": false,
-        "stream_usage": false
+        "score": "3/3",
+        "tool_use": true,
+        "streaming": true,
+        "stream_usage": true
       },
       "tool": {
-        "pass": false,
-        "note": "no Anthropic content array in relayed response"
+        "pass": true,
+        "note": "tool_use translated intact (name + parsed input)"
       },
       "stream": {
-        "pass": false,
-        "note": "only 0 text_delta event(s) — collapsed/buffered",
-        "deltas": 0
+        "pass": true,
+        "note": "3 text_delta events, content intact",
+        "deltas": 3
       },
       "usage": {
-        "pass": false,
-        "note": "message_delta usage output_tokens=0/absent — Anthropic-path billing cannot be reconciled"
+        "pass": true,
+        "note": "output_tokens=4 in message_delta (matches upstream)"
       },
       "debug": {
-        "tool_status": 0,
-        "tool_snippet": "{\"error\":{\"message\":\"transport failure: fetch failed\"}}",
-        "stream_status": 0,
-        "stream_snippet": "{\"error\":{\"message\":\"transport failure: fetch failed\"}}"
+        "tool_status": 200,
+        "tool_snippet": "{\"id\":\"resp_bGl0ZWxsbTpjdXN0b21fbGxtX3Byb3ZpZGVyOm9wZW5haTttb2RlbF9pZDpOb25lO3Jlc3BvbnNlX2lkOnJlc3BfbW9jaw==\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"mock-model\",\"stop_sequence\":null,\"usage\":{\"input_tokens\":20,\"outp",
+        "stream_status": 200,
+        "stream_snippet": "event: message_start data: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_8c745dcd-bd3b-4624-a82a-401e72cdb030\", \"type\": \"message\", \"role\": \"assistant\", \"content\": [], \"model\": \"mock-model\", \"stop_reason\": null, \"stop_"
       }
     },
     {
       "name": "bifrost",
-      "version": "docker-latest",
-      "measuredAt": "2026-11-03T11:21:57.427Z",
+      "version": "docker-sha256:5d36913face0",
+      "measuredAt": "2026-11-30T02:16:54.159Z",
       "env": {
         "runner": "github-actions",
-        "node": "v22.23.4",
+        "node": "v22.23.5",
         "platform": "linux"
       },
       "inconclusive": true,
@@ -69,23 +67,23 @@
         "note": "message_delta usage output_tokens=0/absent — Anthropic-path billing cannot be reconciled"
       },
       "debug": {
-        "tool_status": 0,
-        "tool_snippet": "{\"error\":{\"message\":\"transport failure: fetch failed\"}}",
-        "stream_status": 0,
-        "stream_snippet": "{\"error\":{\"message\":\"transport failure: fetch failed\"}}"
+        "tool_status": 401,
+        "tool_snippet": "{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"virtual key is required. Provide a virtual key via the x-bf-vk header.\"}}",
+        "stream_status": 401,
+        "stream_snippet": "{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"virtual key is required. Provide a virtual key via the x-bf-vk header.\"}}"
       }
     },
     {
       "name": "portkey-oss",
       "version": "1.15.2",
-      "measuredAt": "2026-11-03T11:21:57.832Z",
+      "measuredAt": "2026-11-30T02:16:54.611Z",
       "env": {
         "runner": "github-actions",
-        "node": "v22.23.4",
+        "node": "v22.23.5",
         "platform": "linux"
       },
-      "inconclusive": true,
-      "inconclusive_reason": "both endpoints returned an error/exception body — no clean measurement (setup/compat, not a fidelity verdict)",
+      "unsupported": true,
+      "unsupported_reason": "gateway does not offer this cross-format path in this config (messages is not supported by openai)",
       "verdict": {
         "score": "0/3",
         "tool_use": false,
@@ -106,10 +104,10 @@
         "note": "message_delta usage output_tokens=0/absent — Anthropic-path billing cannot be reconciled"
       },
       "debug": {
-        "tool_status": 0,
-        "tool_snippet": "{\"error\":{\"message\":\"transport failure: fetch failed\"}}",
-        "stream_status": 0,
-        "stream_snippet": "{\"error\":{\"message\":\"transport failure: fetch failed\"}}"
+        "tool_status": 500,
+        "tool_snippet": "{\"status\":\"failure\",\"message\":\"messages is not supported by openai\"}",
+        "stream_status": 500,
+        "stream_snippet": "{\"status\":\"failure\",\"message\":\"messages is not supported by openai\"}"
       }
     }
   ]
