@@ -40,8 +40,14 @@ jobs:
 
       - name: Start LiteLLM against the mock upstream
         run: |
-          # the measurement CLI starts its own mock on 9010; litellm just needs the URL
-          OPENAI_API_KEY=sk-mock nohup litellm --model openai/mock-model \
+          # the measurement CLI starts its own mock on 9010; litellm just needs the URL.
+          # LiteLLM refuses to start without a master key since November 2026
+          # (UnsafeMasterKeyError, run 41626561549). Mint a throwaway one per run:
+          # it guards a localhost proxy that lives for this job only, and is masked.
+          LITELLM_KEY="sk-bench-$(openssl rand -hex 24)"
+          echo "::add-mask::$LITELLM_KEY"
+          echo "LITELLM_KEY=$LITELLM_KEY" >> "$GITHUB_ENV"
+          LITELLM_MASTER_KEY="$LITELLM_KEY" OPENAI_API_KEY=sk-mock nohup litellm --model openai/mock-model \
             --api_base http://127.0.0.1:9010/v1 --port 4000 > /tmp/litellm.log 2>&1 &
           for i in $(seq 1 90); do
             curl -sf -o /dev/null http://127.0.0.1:4000/health/liveliness && break
@@ -54,7 +60,7 @@ jobs:
           VERSION=$(litellm --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
           node probe/overhead.mjs --gateway litellm \
             --gateway-url http://127.0.0.1:4000/v1/chat/completions \
-            --api-key sk-mock --gateway-version "$VERSION" \
+            --api-key "$LITELLM_KEY" --gateway-version "$VERSION" \
             --rounds 7 --per-round 25 --warmup 15 --out data/overhead.json
 
       - name: Start Portkey Gateway (OSS)
@@ -113,7 +119,7 @@ jobs:
         run: |
           V=$(litellm --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
           node probe/fidelity.mjs --gateway litellm --gateway-url http://127.0.0.1:4000/v1/chat/completions \
-            --api-key sk-mock --gateway-version "$V" --mock-port 9010 --out data/fidelity.json || true
+            --api-key "$LITELLM_KEY" --gateway-version "$V" --mock-port 9010 --out data/fidelity.json || true
 
       - name: Fidelity — Portkey OSS
         if: always()
@@ -140,7 +146,7 @@ jobs:
         run: |
           V=$(litellm --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
           node probe/xformat.mjs --gateway litellm --messages-url http://127.0.0.1:4000/v1/messages \
-            --api-key sk-mock --gateway-version "$V" --mock-port 9010 --out data/xformat.json || true
+            --api-key "$LITELLM_KEY" --gateway-version "$V" --mock-port 9010 --out data/xformat.json || true
 
       - name: Cross-format fidelity — Bifrost
         if: always()
