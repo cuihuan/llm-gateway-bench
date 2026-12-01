@@ -1,14 +1,14 @@
 {
   "schema": "gwbench-report/1",
   "kind": "pricematrix",
-  "generatedAt": "2026-11-30T08:24:22.874Z",
+  "generatedAt": "2026-12-01T02:05:04.681Z",
   "tool": {
     "name": "gwbench",
     "version": "0.2.0"
   },
   "model": null,
   "region": "Public pricing API",
-  "fetchedAt": "2026-11-30T08:24:22.687Z",
+  "fetchedAt": "2026-12-01T02:05:04.503Z",
   "sources": {
     "official": "litellm",
     "openrouter": "https://openrouter.ai/api/v1/models",
