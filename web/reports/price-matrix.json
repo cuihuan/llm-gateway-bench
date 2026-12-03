@@ -1,14 +1,14 @@
 {
   "schema": "gwbench-report/1",
   "kind": "pricematrix",
-  "generatedAt": "2026-12-02T02:32:18.703Z",
+  "generatedAt": "2026-12-03T07:22:59.937Z",
   "tool": {
     "name": "gwbench",
     "version": "0.2.0"
   },
   "model": null,
   "region": "Public pricing API",
-  "fetchedAt": "2026-12-02T02:32:18.534Z",
+  "fetchedAt": "2026-12-03T07:22:59.735Z",
   "sources": {
     "official": "litellm",
     "openrouter": "https://openrouter.ai/api/v1/models",
@@ -100,10 +100,10 @@
       "cells": {
         "openrouter": {
           "price": [
-            0.12,
-            0.17
+            0.09,
+            0.18
           ],
-          "idx": 0.27
+          "idx": 0.22
         },
         "modelsdev": {
           "price": [
