@@ -3,8 +3,8 @@
   "results": [
     {
       "name": "litellm",
-      "version": "1.111.1",
-      "measuredAt": "2026-11-30T05:17:52.788Z",
+      "version": "1.112.1",
+      "measuredAt": "2026-12-04T04:50:22.593Z",
       "env": {
         "runner": "github-actions",
         "node": "v22.23.5",
@@ -33,7 +33,7 @@
         "tool_status": 200,
         "tool_snippet": "{\"id\":\"chatcmpl-tool\",\"created\":0,\"model\":\"mock-model\",\"object\":\"chat.completion\",\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"location\\\":\\\"S",
         "stream_status": 200,
-        "stream_snippet": "data: {\"id\":\"chatcmpl-stream\",\"created\":1796015872,\"model\":\"mock-model\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}]} data: {\"id\":\"chatcmpl-stream\",\"created\":1796015872,\"model\":\"m"
+        "stream_snippet": "data: {\"id\":\"chatcmpl-stream\",\"created\":1796359822,\"model\":\"mock-model\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}]} data: {\"id\":\"chatcmpl-stream\",\"created\":1796359822,\"model\":\"m"
       }
     },
     {
@@ -65,7 +65,7 @@
         "note": "no usage in stream — billing cannot be reconciled"
       },
       "last_attempt": {
-        "measuredAt": "2026-11-30T05:17:53.061Z",
+        "measuredAt": "2026-12-04T04:50:23.056Z",
         "version": "1.15.2",
         "inconclusive_reason": "the streaming request returned an error: no clean measurement",
         "debug": {
@@ -78,8 +78,8 @@
     },
     {
       "name": "bifrost",
-      "version": "docker-sha256:5d36913face0",
-      "measuredAt": "2026-11-30T05:17:57.261Z",
+      "version": "docker-sha256:0aabbad1f768",
+      "measuredAt": "2026-12-04T04:50:27.320Z",
       "env": {
         "runner": "github-actions",
         "node": "v22.23.5",
@@ -113,8 +113,8 @@
     },
     {
       "name": "gomodel",
-      "version": "docker-sha256:f5c32817927d",
-      "measuredAt": "2026-11-30T05:17:57.402Z",
+      "version": "docker-sha256:e0d827686625",
+      "measuredAt": "2026-12-04T04:50:27.549Z",
       "env": {
         "runner": "github-actions",
         "node": "v22.23.5",
@@ -149,7 +149,7 @@
     {
       "name": "kaeso",
       "version": "0.7.4",
-      "measuredAt": "2026-11-30T05:17:57.543Z",
+      "measuredAt": "2026-12-04T04:50:27.772Z",
       "env": {
         "runner": "github-actions",
         "node": "v22.23.5",
