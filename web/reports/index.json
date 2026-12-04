@@ -1,13 +1,13 @@
 {
   "schema": "gwbench-reports-index/1",
-  "updatedAt": "2026-12-03T07:22:59.937Z",
+  "updatedAt": "2026-12-04T07:56:25.143Z",
   "reports": [
     {
       "id": "price-matrix",
       "kind": "pricematrix",
       "model": null,
       "region": "Public pricing API",
-      "generatedAt": "2026-12-03T07:22:59.937Z",
+      "generatedAt": "2026-12-04T07:56:25.143Z",
       "demo": false,
       "title": "Classic models × gateways · Price comparison (public pricing, no key needed)",
       "targetCount": 4,
