@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T13:50:39.564Z",
+  "generatedAt": "2026-12-23T22:57:26.246Z",
   "demo": false,
   "windowDays": 30,
   "regions": [
@@ -2026,7 +2026,7 @@
     }
   ],
   "prices": {
-    "fetchedAt": "2026-12-23T13:50:39.465Z",
+    "fetchedAt": "2026-12-23T22:57:26.023Z",
     "unit": "USD per 1M tokens [input, output]",
     "sources": {
       "official": "litellm",
