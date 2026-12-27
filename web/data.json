@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T05:46:58.122Z",
+  "generatedAt": "2026-12-27T13:19:04.461Z",
   "demo": false,
   "windowDays": 30,
   "regions": [
@@ -2023,10 +2023,175 @@
       "connOk": null,
       "modelCount": null,
       "lastRun": null
+    },
+    {
+      "id": "routara",
+      "name": "Routara",
+      "host": "api.routara.ai",
+      "website": "https://routara.ai",
+      "protocols": "OpenAI",
+      "category": "Gateway",
+      "pricing": "https://routara.ai/pricing",
+      "probeModels": [
+        "openai-gpt-5-4-mini"
+      ],
+      "priceIdx": null,
+      "trust": null,
+      "region": null,
+      "byRegion": {},
+      "probes": 0,
+      "uptimePct": null,
+      "uptime7dPct": null,
+      "daysArr": [
+        {
+          "date": "2026-11-28",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-29",
+          "status": "n"
+        },
+        {
+          "date": "2026-11-30",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-03",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-04",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-05",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-06",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-07",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-08",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-09",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-10",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-11",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-12",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-13",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-14",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-15",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-16",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-17",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-18",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-19",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-20",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-21",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-22",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-23",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-24",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-26",
+          "status": "n"
+        },
+        {
+          "date": "2026-12-27",
+          "status": "n"
+        }
+      ],
+      "errors": {
+        "429": 0,
+        "5xx": 0,
+        "timeout": 0,
+        "other": 0
+      },
+      "authExcluded": 0,
+      "speed": {
+        "ttftP50": null,
+        "ttftP95": null,
+        "tps": null,
+        "trend": []
+      },
+      "toolCalls": null,
+      "streamBurst": null,
+      "usageByModel": null,
+      "integrity": null,
+      "cache": null,
+      "hourly": [],
+      "peakDrift": null,
+      "connMs": null,
+      "connOk": null,
+      "modelCount": null,
+      "lastRun": null
     }
   ],
   "prices": {
-    "fetchedAt": "2026-12-27T05:46:57.934Z",
+    "fetchedAt": "2026-12-27T13:19:04.317Z",
     "unit": "USD per 1M tokens [input, output]",
     "sources": {
       "official": "litellm",
