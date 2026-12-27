@@ -130,5 +130,17 @@
     "pricingUrl": "https://therouter.ai/pricing/",
     "tags": ["gateway", "openai-compatible"],
     "notes": "Hosted multi-provider gateway; operator-submitted. Runtime measurements require an authorized key."
+  },
+  {
+    "id": "routara",
+    "name": "Routara",
+    "website": "https://routara.ai",
+    "baseUrl": "https://api.routara.ai",
+    "protocol": "openai",
+    "authEnv": "ROUTARA_API_KEY",
+    "probeModels": ["openai-gpt-5-4-mini"],
+    "pricingUrl": "https://routara.ai/pricing",
+    "tags": ["gateway", "openai-compatible"],
+    "notes": "Operator submission. The probe appends /v1 to this base URL. Streaming probes measure endpoint behavior, not same-model provider failover."
   }
 ]
