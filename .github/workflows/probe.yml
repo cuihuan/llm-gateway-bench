@@ -33,6 +33,7 @@ jobs:
       TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
       OHMYGPT_API_KEY: ${{ secrets.OHMYGPT_API_KEY }}
       CLOSEAI_API_KEY: ${{ secrets.CLOSEAI_API_KEY }}
+      ROUTARA_API_KEY: ${{ secrets.ROUTARA_API_KEY }}
       PROBE_REGION: gh-us
     steps:
       - uses: actions/checkout@v4
