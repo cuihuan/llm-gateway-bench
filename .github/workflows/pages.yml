@@ -31,12 +31,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      # The operator console (web/benchmark/, served by `npm run router-bench`) is not part of
-      # the public site: it compares the maintainer's own gateway against another router.
-      - name: Stage the public site without the operator console
+      - name: Stage the public site
         run: |
           cp -R web _site
-          rm -rf _site/benchmark
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

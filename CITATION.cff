@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you cite this black-box LLM gateway benchmark, methodology, or dataset, please use the metadata below."
+type: software
+title: "LLM Gateway Bench: Open, Reproducible Black-Box Benchmark for LLM API Gateways"
+authors:
+  - given-names: "Hans"
+    alias: "cuihuan"
+    website: "https://github.com/cuihuan"
+repository-code: "https://github.com/cuihuan/llm-gateway-bench"
+url: "https://cuihuan.github.io/llm-gateway-bench/"
+abstract: "An independent, zero-dependency MIT benchmark evaluating OpenAI-compatible LLM gateways from the caller's perspective: TTFT, throughput, 30-day availability, effective price vs. official list, proxy overhead, protocol fidelity, prompt caching, fake-streaming detection, and context-truncation probes. Takes no vendor sponsorship."
+keywords:
+  - llm-gateway
+  - benchmark
+  - openai-compatible
+  - observability
+  - prompt-caching
+  - api-gateway
+license: MIT
+date-released: "2026-12-28"
