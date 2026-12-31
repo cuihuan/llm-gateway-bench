@@ -132,6 +132,18 @@
     "notes": "Hosted multi-provider gateway; operator-submitted. Runtime measurements require an authorized key."
   },
   {
+    "id": "martllm",
+    "name": "MartLLM",
+    "website": "https://martllm.com",
+    "baseUrl": "https://api.martllm.com",
+    "protocol": "openai",
+    "authEnv": "MARTLLM_API_KEY",
+    "probeModels": ["deepseek/deepseek-chat"],
+    "pricingUrl": "https://martllm.com/llm-api-pricing",
+    "tags": ["gateway", "openai-compatible"],
+    "notes": "Operator submission. The probe appends /v1 to this base URL. GET /v1/models is public; chat calls need a prepaid key. deepseek/deepseek-chat is listed in GET /v1/models and matches DeepSeek's own row for same-model comparison."
+  },
+  {
     "id": "routara",
     "name": "Routara",
     "website": "https://routara.ai",
