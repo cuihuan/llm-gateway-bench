@@ -166,5 +166,17 @@
     "pricingUrl": "https://deftrouter.com/pricing",
     "tags": ["gateway", "openai-compatible"],
     "notes": "Operator submission. Set a dedicated benchmark key with chat access to opt in to paid probes."
+  },
+  {
+    "id": "infron",
+    "name": "Infron",
+    "website": "https://infron.ai",
+    "baseUrl": "https://llm.onerouter.pro",
+    "protocol": "openai",
+    "authEnv": "INFRON_BENCH_API_KEY",
+    "probeModels": ["openai/gpt-4o-mini"],
+    "pricingUrl": "https://infron.ai/models/openai/gpt-4o-mini",
+    "tags": ["gateway", "openai-compatible"],
+    "notes": "Operator submission. The probe appends /v1. Use a dedicated key for paid chat probes and keep the model prefix. The public model list alone does not verify chat access."
   }
 ]
